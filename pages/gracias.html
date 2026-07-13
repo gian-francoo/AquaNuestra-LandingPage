@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+    <title>Aqua Nuestra – ¡Pedido Recibido!</title>
+  
+    <!-- Favicon -->
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../img/iconcircular.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../img/iconcircular.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../img/iconcircular.png"> 
+  
+    <!-- Fuentes -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  
+    <!-- Estilos -->
+    <link rel="stylesheet" href="../css/styles.css" />
+  
+    <style>
+    body {
+      display: -webkit-box; display: -ms-flexbox; display: flex;
+      -webkit-box-align: center; -ms-flex-align: center; align-items: center;
+      -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center;
+      min-height: 100vh; background: var(--azul-profundo); overflow: hidden;
+    }
+    .ty-bg {
+      position: fixed; inset: 0;
+      background: radial-gradient(ellipse at 50% 30%, rgba(30,144,255,0.12) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 80%, rgba(91,200,245,0.07) 0%, transparent 50%);
+    }
+    .ty-wrap { position: relative; z-index: 10; max-width: 560px; width: 100%; padding: 24px; text-align: center; }
+    .ty-card {
+      background: rgba(240,248,255,0.05); border: 1px solid var(--cristal-borde);
+      border-radius: 28px; padding: 52px 40px;
+      -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+      -webkit-box-shadow: 0 24px 80px rgba(0,0,0,0.30); box-shadow: 0 24px 80px rgba(0,0,0,0.30);
+    }
+    .ty-drop {
+      -webkit-animation: drop-bounce 2s ease-in-out infinite;
+      animation: drop-bounce 2s ease-in-out infinite;
+      display: inline-block; margin-bottom: 24px;
+    }
+    @-webkit-keyframes drop-bounce {
+      0%,100% { -webkit-transform: translateY(0) scale(1); transform: translateY(0) scale(1); }
+      50%      { -webkit-transform: translateY(-12px) scale(1.05); transform: translateY(-12px) scale(1.05); }
+    }
+    @keyframes drop-bounce {
+      0%,100% { -webkit-transform: translateY(0) scale(1); transform: translateY(0) scale(1); }
+      50%      { -webkit-transform: translateY(-12px) scale(1.05); transform: translateY(-12px) scale(1.05); }
+    }
+    .ty-title {
+      font-family: var(--font-brand); font-size: 2rem; font-weight: 900;
+      background: linear-gradient(135deg, var(--azul-electrico), var(--azul-hielo));
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+    .ty-sub { font-size: 1rem; color: var(--texto-muted); line-height: 1.7; margin-bottom: 28px; font-family: var(--font-body); }
+    .ty-eta {
+      background: rgba(230,57,70,0.10); border: 1px solid rgba(230,57,70,0.25);
+      border-radius: 12px; padding: 14px 20px; margin-bottom: 22px;
+      color: #ff9a9e; font-size: 0.9rem; font-weight: 600; font-family: var(--font-title);
+    }
+    .ty-eta span { font-size: 1.25rem; margin-right: 8px; }
+    .ty-detail {
+      background: rgba(30,144,255,0.07); border: 1px solid rgba(30,144,255,0.20);
+      border-radius: 14px; padding: 20px 24px; margin-bottom: 26px; text-align: left;
+    }
+    .ty-detail-row {
+      display: -webkit-box; display: -ms-flexbox; display: flex;
+      -webkit-box-pack: justify; -ms-flex-pack: justify; justify-content: space-between;
+      margin-bottom: 9px; font-size: 0.86rem; gap: 12px;
+    }
+    .ty-detail-row:last-child { margin-bottom: 0; }
+    .ty-detail-label { color: var(--texto-muted); font-family: var(--font-body); }
+    .ty-detail-val { color: var(--azul-hielo); font-weight: 600; font-family: var(--font-title); text-align: right; }
+    .ty-sr-badge {
+      display: inline-block; background: rgba(230,57,70,0.14); border: 1px solid rgba(230,57,70,0.28);
+      color: #ff9a9e; border-radius: 100px; padding: 3px 12px;
+      font-size: 0.74rem; font-weight: 700; margin-left: 8px; font-family: var(--font-title);
+    }
+    .ty-actions { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-orient: vertical; -webkit-box-direction: normal; -ms-flex-direction: column; flex-direction: column; gap: 12px; }
+    .countdown { font-family: var(--font-brand); font-size: 0.72rem; color: var(--texto-muted); margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="ty-bg" aria-hidden="true"></div>
+  <div id="particles-js" style="position:fixed;inset:0;z-index:1;pointer-events:none;" aria-hidden="true"></div>
+
+  <div class="ty-wrap" style="z-index:10;position:relative;">
+    <div class="ty-card" role="main">
+      <div class="ty-drop" aria-hidden="true">
+        <svg width="68" height="92" viewBox="0 0 72 96" fill="none">
+          <path d="M36 4C36 4 6 38 6 62a30 30 0 0060 0C66 38 36 4 36 4Z" fill="url(#gd)"/>
+          <path d="M36 30L36 72M24 50L36 62L48 50" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+          <defs><linearGradient id="gd" x1="6" y1="4" x2="66" y2="92" gradientUnits="userSpaceOnUse"><stop stop-color="#1E90FF"/><stop offset="1" stop-color="#5BC8F5"/></linearGradient></defs>
+        </svg>
+      </div>
+
+      <h1 class="ty-title">¡Pedido Confirmado!</h1>
+      <p class="ty-sub">Gracias por confiar en <strong>Aqua Nuestra</strong>.<br>Tu pedido está siendo preparado con el mayor cuidado.</p>
+
+      <div class="ty-eta" id="ty-eta">
+        <span>🚚</span> Tiempo estimado de entrega: <strong>30 – 60 minutos</strong>
+      </div>
+
+      <div class="ty-detail" id="detalle-pedido" style="display:none;">
+        <div class="ty-detail-row"><span class="ty-detail-label">Cliente</span><span class="ty-detail-val" id="det-nombre">—</span></div>
+        <div class="ty-detail-row"><span class="ty-detail-label">Producto</span><span class="ty-detail-val" id="det-producto">—</span></div>
+        <div class="ty-detail-row"><span class="ty-detail-label">Cantidad</span><span class="ty-detail-val" id="det-cantidad">—</span></div>
+        <div class="ty-detail-row"><span class="ty-detail-label">Dirección</span><span class="ty-detail-val" id="det-dir">—</span></div>
+        <div class="ty-detail-row"><span class="ty-detail-label">Horario</span><span class="ty-detail-val" id="det-horario">—</span></div>
+        <div class="ty-detail-row" id="det-fecha-row" style="display:none;"><span class="ty-detail-label">Fecha programada</span><span class="ty-detail-val" id="det-fecha">—</span></div>
+        <div class="ty-detail-row" id="det-hora-row" style="display:none;"><span class="ty-detail-label">Hora de entrega</span><span class="ty-detail-val" id="det-hora">—</span></div>
+        <div class="ty-detail-row" id="det-total-row"><span class="ty-detail-label">Total estimado</span><span class="ty-detail-val" id="det-total">—</span></div>
+      </div>
+
+      <div class="ty-actions">
+        <a href="https://wa.me/51933711160?text=Hola,%20acabo%20de%20realizar%20un%20pedido%20y%20quiero%20confirmar." target="_blank" rel="noopener noreferrer" class="btn-ice btn-ice-red" style="justify-content:center;">
+          💬 Confirmar por WhatsApp
+        </a>
+        <a href="../index.html" class="btn-ice" style="justify-content:center;">
+          ← Volver al inicio
+        </a>
+      </div>
+      <div class="countdown" id="countdown" role="status" aria-live="polite">Redirigiendo al inicio en <span id="secs">15</span>s…</div>
+    </div>
+  </div>
+
+  <a href="https://wa.me/51933711160" target="_blank" rel="noopener noreferrer" class="wsp-float" aria-label="WhatsApp">
+    <svg viewBox="0 0 32 32" fill="none" width="28" height="28" aria-hidden="true"><path d="M16 2C8.268 2 2 8.268 2 16c0 2.47.674 4.783 1.848 6.764L2 30l7.455-1.826A13.93 13.93 0 0016 30c7.732 0 14-6.268 14-14S23.732 2 16 2z" fill="#25D366"/><path d="M22.5 19.5c-.3-.15-1.8-.9-2.1-1-.3-.1-.5-.15-.7.15-.2.3-.8 1-1 1.2-.18.2-.37.22-.67.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.18-.3-.02-.46.13-.61.13-.13.3-.34.45-.51.15-.17.2-.29.3-.49.1-.2.05-.37-.02-.52-.07-.15-.7-1.68-.96-2.3-.25-.6-.51-.52-.7-.53-.18-.01-.38-.01-.58-.01-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.49 1.7.62.72.23 1.37.2 1.89.12.58-.09 1.8-.73 2.05-1.44.25-.71.25-1.32.18-1.44-.07-.13-.26-.2-.55-.35z" fill="white"/></svg>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script>
+    if (typeof particlesJS !== 'undefined' && document.getElementById('particles-js')) {
+      particlesJS('particles-js', {
+        particles:{ number:{value:22}, color:{value:['#1E90FF','#5BC8F5','#ffffff']}, shape:{type:'circle'}, opacity:{value:0.18,random:true}, size:{value:2.5,random:true}, line_linked:{enable:true,distance:100,color:'#1E90FF',opacity:0.06,width:1}, move:{enable:true,speed:0.7,random:true,out_mode:'out'} },
+        interactivity:{ events:{onhover:{enable:false}} }, retina_detect:true
+      });
+    }
+
+    function fechaCorta(iso) {
+      if (!iso) return '';
+      var p = iso.split('-');
+      return p.length === 3 ? p[2]+'/'+p[1]+'/'+p[0] : iso;
+    }
+    function formatHora(h24) {
+      if (!h24) return '';
+      var parts = h24.split(':');
+      if (parts.length < 2) return h24;
+      var hh = parseInt(parts[0],10);
+      var mm = parts[1];
+      var ampm = hh >= 12 ? 'pm' : 'am';
+      var h12 = hh % 12 || 12;
+      return h12+':'+mm+' '+ampm;
+    }
+
+    var horarioIcono = { 'Ahora':'⚡', 'Mañana':'🌅', 'Tarde':'☀️', 'Noche':'🌙' };
+
+    var rapido = null;
+    try { rapido = JSON.parse(localStorage.getItem('pedido_rapido')); } catch(e) {}
+
+    if (rapido) {
+      document.getElementById('det-nombre').textContent = rapido.nombre || '—';
+      document.getElementById('det-producto').textContent = rapido.producto || '—';
+      document.getElementById('det-cantidad').textContent = rapido.cantidad || '1';
+      document.getElementById('det-dir').textContent = rapido.direccion || '—';
+
+      var horario = rapido.horario || 'Ahora';
+      var icono = horarioIcono[horario] || '';
+      var detHorarioEl = document.getElementById('det-horario');
+      if (detHorarioEl) {
+        detHorarioEl.textContent = icono + ' ' + horario;
+        if (rapido.superRapida) {
+          var badge = document.createElement('span');
+          badge.className = 'ty-sr-badge';
+          badge.textContent = '🚀 Súper Rápida';
+          detHorarioEl.appendChild(badge);
+        }
+      }
+
+      if (horario !== 'Ahora' && rapido.fechaProgramada) {
+        var detFecha = document.getElementById('det-fecha');
+        if (detFecha) detFecha.textContent = fechaCorta(rapido.fechaProgramada);
+        var detFechaRow = document.getElementById('det-fecha-row');
+        if (detFechaRow) detFechaRow.style.display = 'flex';
+      }
+      if (rapido.horaEntrega) {
+        var detHora = document.getElementById('det-hora');
+        if (detHora) detHora.textContent = formatHora(rapido.horaEntrega);
+        var detHoraRow = document.getElementById('det-hora-row');
+        if (detHoraRow) detHoraRow.style.display = 'flex';
+      }
+      if (typeof rapido.totalEstimado === 'number') {
+        var detTotal = document.getElementById('det-total');
+        if (detTotal) detTotal.textContent = 'S/ ' + rapido.totalEstimado.toFixed(2);
+      }
+
+      document.getElementById('detalle-pedido').style.display = 'block';
+
+      var etaBox = document.getElementById('ty-eta');
+      if (horario !== 'Ahora') {
+        var fechaTxt = rapido.fechaProgramada ? ' el <strong>'+fechaCorta(rapido.fechaProgramada)+'</strong>' : '';
+        var horaTxt = rapido.horaEntrega ? ' a las <strong>'+formatHora(rapido.horaEntrega)+'</strong>' : '';
+        etaBox.innerHTML = '<span>📅</span> Pedido programado para <strong>'+icono+' '+horario+'</strong>'+horaTxt+fechaTxt;
+      } else if (rapido.superRapida) {
+        etaBox.innerHTML = '<span>🚀</span> <strong>Entrega Súper Rápida</strong> — prioridad máxima';
+      }
+    }
+
+    // Countdown y limpieza
+    var s = 15;
+    var el = document.getElementById('secs');
+    var t = setInterval(function() {
+      s--;
+      if (el) el.textContent = s;
+      if (s <= 0) {
+        clearInterval(t);
+        try { localStorage.removeItem('pedido_rapido'); } catch(e) {}
+        window.location.href = '../index.html';
+      }
+    }, 1000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+    <title>Aqua Nuestra – Intranet</title>
+  
+    <!-- Favicon -->
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../img/iconcircular.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../img/iconcircular.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../img/iconcircular.png"> 
+  
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  
+    <!-- Estilos -->
+    <link rel="stylesheet" href="../css/styles.css" />
+
+  <style>
+/* ============================================================
+   LOGIN — Pantalla única, sin divisiones
+   mar.gif + overlay único · glassmorphism card flotante
+   ============================================================ */
+
+/* Forzar variables dark para el login */
+:root {
+  --azul-electrico: #2196F3;
+  --azul-hielo:     #64B5F6;
+  --rojo:           #EF5350;
+  --blanco:         #E3F2FD;
+  --texto-muted:    rgba(200,230,255,.55);
+  --cristal-borde:  rgba(100,181,246,.22);
+}
+html { height: 100%; }
+
+/* ── Body: fondo único completo ── */
+body {
+  min-height: 100vh; height: 100%;
+  margin: 0; padding: 0;
+  font-family: 'Inter', sans-serif;
+  /* mar.gif como única imagen de fondo */
+  background: #041222 url('../img/PAISAJE\ AGUA.gif') center/cover no-repeat;
+  background-attachment: fixed;
+  /* Overlay único sobre TODA la pantalla */
+  display: -webkit-box; display: -ms-flexbox; display: flex;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+/* Overlay de color elegante y uniforme */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(5,25,65,.72)  0%,
+    rgba(8,38,90,.68) 50%,
+    rgba(10,45,95,.65) 100%
+  );
+}
+
+/* ── Grid layout: info izquierda + form derecha ── */
+.brand-panel,
+.form-panel {
+  position: relative; z-index: 1;
+  /* Sin ningún fondo propio — el body::before cubre ambos uniformemente */
+  background: transparent !important;
+  border: none !important;
+  -webkit-box-shadow: none !important; box-shadow: none !important;
+}
+
+/* Panel de marca — columna izquierda */
+.brand-panel {
+  width: 50%;
+  display: -webkit-box; display: -ms-flexbox; display: flex;
+  -webkit-box-orient: vertical; -webkit-box-direction: normal; -ms-flex-direction: column; flex-direction: column;
+  -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center;
+  padding: 60px 56px 60px;
+}
+/* Quitar el ::before que creaba degradado separado */
+.brand-panel::before { display: none !important; }
+
+/* Panel de formulario — columna derecha */
+.form-panel {
+  width: 50%;
+  display: -webkit-box; display: -ms-flexbox; display: flex;
+  -webkit-box-align: center; -ms-flex-align: center; align-items: center;
+  -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center;
+  padding: 40px 56px 40px 24px;
+}
+
+/* Contenido de la marca */
+.brand-content { position: relative; z-index: 2; max-width: 640px; }
+.brand-logo { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; gap: 12px; margin-bottom: 46px; }
+.brand-logo img { height: 50px; width: auto; }
+.brand-logo-fallback { display: none; -webkit-box-align: center; -ms-flex-align: center; align-items: center; gap: 10px; }
+.brand-logo-fallback svg { width: 38px; height: 38px; }
+.brand-logo-text { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.05rem; letter-spacing: 2px; color: #E3F2FD; }
+
+.brand-eyebrow {
+  display: inline-block; font-size: 0.68rem; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--azul-hielo);
+  background: rgba(33,150,243,.12); border: 1px solid rgba(100,181,246,.28);
+  padding: 6px 16px; border-radius: 100px; margin-bottom: 18px; font-weight: 700;
+}
+.brand-content h2 {
+  font-family: 'Poppins', sans-serif; font-weight: 900;
+  font-size: clamp(3.5rem, 4vw, 6rem);
+  line-height: 1.02;
+  color: #fff; margin-bottom: 24px; letter-spacing: -0.5px;
+  max-width: 100%;
+}
+.brand-content > p.brand-tagline {
+  font-size: clamp(1.1rem, 1.2vw, 1.45rem);
+  color: rgba(255,255,255,.94);
+  line-height: 1.8;
+  margin-bottom: 52px;
+  max-width: 580px;
+}
+
+.brand-points { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-orient: vertical; -webkit-box-direction: normal; -ms-flex-direction: column; flex-direction: column; gap: 20px; }
+.brand-point  { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: flex-start; -ms-flex-align: flex-start; align-items: flex-start; gap: 18px; }
+.brand-point-icon {
+  width: 56px; height: 56px; -ms-flex-negative: 0; flex-shrink: 0;
+  border-radius: 16px; background: rgba(33,150,243,.16); border: 1px solid rgba(100,181,246,.32);
+  display: -webkit-box; display: -ms-flexbox; display: flex;
+  -webkit-box-align: center; -ms-flex-align: center; align-items: center;
+  -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center;
+  color: var(--azul-hielo); font-size: 1.15rem;
+}
+.brand-point-text h5 { font-size: 1.1rem; font-weight: 700; color: #E3F2FD; margin-bottom: 6px; font-family: 'Poppins', sans-serif; }
+.brand-point-text p  { font-size: 1rem; color: rgba(200,230,255,.82); line-height: 1.75; }
+.brand-wave { display: none; }
+
+/* ── Card de login ── */
+.login-card {
+  width: 100%; max-width: 520px;
+  background: rgba(7,25,60,.65);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 26px;
+  padding: 50px 44px;
+  -webkit-box-shadow: 0 22px 70px rgba(0,0,0,.35); box-shadow: 0 22px 70px rgba(0,0,0,.35);
+  -webkit-animation: card-in .55s cubic-bezier(.16,1,.3,1) both;
+  animation: card-in .55s cubic-bezier(.16,1,.3,1) both;
+}
+@-webkit-keyframes card-in { from{opacity:0;-webkit-transform:translateY(20px);transform:translateY(20px)} to{opacity:1;-webkit-transform:none;transform:none} }
+@keyframes card-in { from{opacity:0;-webkit-transform:translateY(20px);transform:translateY(20px)} to{opacity:1;-webkit-transform:none;transform:none} }
+
+.login-card .mobile-logo { display: none; text-align: center; margin-bottom: 50px; }
+.login-card .mobile-logo img { height: 50px; width: center; max-width: 100%; }
+
+.login-card h1 { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 1.65rem; color: #fff; margin-bottom: 7px; letter-spacing: -0.3px; }
+.login-card .subtitle { font-size: 0.86rem; color: rgba(200,230,255,.60); margin-bottom: 28px; }
+
+/* Error banner */
+#login-error {
+  display: -webkit-box; display: -ms-flexbox; display: flex;
+  -webkit-box-align: center; -ms-flex-align: center; align-items: center;
+  gap: 9px; max-height: 0; opacity: 0; overflow: hidden;
+  -webkit-transition: max-height .3s ease, opacity .25s ease, padding .3s ease, margin .3s ease;
+  transition: max-height .3s ease, opacity .25s ease, padding .3s ease, margin .3s ease;
+  color: #ff8a8a; font-size: 0.82rem;
+  border-radius: 10px; background: rgba(239,83,80,.12); border: 1px solid rgba(239,83,80,.30);
+  padding: 0 14px;
+}
+#login-error.show { max-height: 60px; opacity: 1; padding: 12px 14px; margin-bottom: 16px; }
+
+/* Fields */
+.field-group { margin-bottom: 14px; }
+.field-group label { display: block; font-size: 0.64rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--azul-hielo); margin-bottom: 7px; font-weight: 700; font-family: 'Poppins', sans-serif; }
+.input-icon-wrap { position: relative; }
+.input-icon-wrap i.field-icon { position: absolute; left: 15px; top: 50%; -webkit-transform: translateY(-50%); transform: translateY(-50%); color: rgba(100,181,246,.50); font-size: 0.86rem; pointer-events: none; -webkit-transition: color .25s; transition: color .25s; }
+.input-icon-wrap input {
+  width: 100%; padding: 13px 15px 13px 42px;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(100,181,246,.18);
+  border-radius: 11px; color: #E3F2FD;
+  font-family: 'Inter', sans-serif; font-size: 0.92rem; outline: none;
+  -webkit-transition: border-color .25s, -webkit-box-shadow .25s, background .25s;
+  transition: border-color .25s, box-shadow .25s, background .25s;
+  -webkit-appearance: none; -moz-appearance: none; appearance: none;
+}
+.input-icon-wrap input::placeholder { color: rgba(200,230,255,.28); }
+.input-icon-wrap input:focus { border-color: var(--azul-electrico); -webkit-box-shadow: 0 0 0 3px rgba(33,150,243,.18); box-shadow: 0 0 0 3px rgba(33,150,243,.18); background: rgba(255,255,255,.08); }
+.input-icon-wrap:has(input:focus) i.field-icon { color: var(--azul-hielo); }
+.toggle-pass-btn { position: absolute; right: 13px; top: 50%; -webkit-transform: translateY(-50%); transform: translateY(-50%); background: none; border: none; color: rgba(200,230,255,.38); cursor: pointer; font-size: 0.88rem; padding: 4px; -webkit-transition: color .2s; transition: color .2s; }
+.toggle-pass-btn:hover { color: var(--azul-hielo); }
+.field-group.has-error .input-icon-wrap input { border-color: var(--rojo); -webkit-box-shadow: 0 0 0 3px rgba(239,83,80,.14); box-shadow: 0 0 0 3px rgba(239,83,80,.14); }
+.field-group.has-error .input-icon-wrap i.field-icon { color: var(--rojo); }
+@-webkit-keyframes shake-login { 0%,100%{-webkit-transform:translateX(0);transform:translateX(0)} 20%{-webkit-transform:translateX(-6px);transform:translateX(-6px)} 40%{-webkit-transform:translateX(6px);transform:translateX(6px)} 60%{-webkit-transform:translateX(-4px);transform:translateX(-4px)} 80%{-webkit-transform:translateX(4px);transform:translateX(4px)} }
+@keyframes shake-login { 0%,100%{-webkit-transform:translateX(0);transform:translateX(0)} 20%{-webkit-transform:translateX(-6px);transform:translateX(-6px)} 40%{-webkit-transform:translateX(6px);transform:translateX(6px)} 60%{-webkit-transform:translateX(-4px);transform:translateX(-4px)} 80%{-webkit-transform:translateX(4px);transform:translateX(4px)} }
+.shake { -webkit-animation: shake-login .42s ease; animation: shake-login .42s ease; }
+
+.field-row {
+  display: -webkit-box; display: -ms-flexbox; display: flex;
+  -webkit-box-align: center; -ms-flex-align: center; align-items: center;
+  -webkit-box-pack: justify; -ms-flex-pack: justify; justify-content: space-between;
+  margin: 6px 0 22px;
+}
+.remember-wrap { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; gap: 8px; font-size: 0.80rem; color: rgba(200,230,255,.65); cursor: pointer; -webkit-user-select: none; user-select: none; }
+.remember-wrap input { width: 15px; height: 15px; accent-color: var(--azul-electrico); cursor: pointer; }
+.forgot-link { font-size: 0.78rem; color: var(--azul-hielo); text-decoration: none; -webkit-transition: color .2s; transition: color .2s; }
+.forgot-link:hover { color: #fff; }
+
+/* Botón submit */
+.btn-login-submit {
+  width: 100%; padding: 15px 24px;
+  background: linear-gradient(135deg, #1E88E5 0%, #1565C0 100%);
+  border: none; border-radius: 12px;
+  color: #fff; font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 700;
+  cursor: pointer; margin-top: 2px;
+  display: -webkit-box; display: -ms-flexbox; display: flex;
+  -webkit-box-align: center; -ms-flex-align: center; align-items: center;
+  -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center;
+  gap: 10px;
+  -webkit-box-shadow: 0 6px 24px rgba(30,136,229,.42); box-shadow: 0 6px 24px rgba(30,136,229,.42);
+  -webkit-transition: all .28s ease; transition: all .28s ease;
+  -webkit-appearance: none; -moz-appearance: none; appearance: none;
+}
+.btn-login-submit::after { content: '→'; font-size: 1.1rem; }
+.btn-login-submit:hover { -webkit-transform: translateY(-2px); transform: translateY(-2px); -webkit-box-shadow: 0 10px 32px rgba(30,136,229,.54); box-shadow: 0 10px 32px rgba(30,136,229,.54); background: linear-gradient(135deg, #1976D2 0%, #0D47A1 100%); }
+.btn-login-submit:disabled { opacity: 0.68; cursor: not-allowed; -webkit-transform: none; transform: none; }
+
+/* Divisor + botón volver */
+.login-divider { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; gap: 12px; margin: 18px 0; color: rgba(200,230,255,.32); font-size: 0.78rem; }
+.login-divider::before, .login-divider::after { content: ''; -webkit-box-flex: 1; -ms-flex: 1; flex: 1; height: 1px; background: rgba(100,181,246,.14); }
+.login-footer a {
+  display: -webkit-box; display: -ms-flexbox; display: flex;
+  -webkit-box-align: center; -ms-flex-align: center; align-items: center;
+  -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center;
+  gap: 8px; width: 100%; padding: 12px 24px;
+  background: rgba(255,255,255,.05); border: 1px solid rgba(100,181,246,.20);
+  border-radius: 12px; color: rgba(200,230,255,.70); font-size: 0.86rem;
+  font-weight: 600; text-decoration: none; font-family: 'Poppins', sans-serif;
+  -webkit-transition: all .25s; transition: all .25s;
+}
+.login-footer a:hover { background: rgba(33,150,243,.10); border-color: rgba(100,181,246,.40); color: #fff; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  body { -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center; -webkit-box-align: center; -ms-flex-align: center; align-items: center; }
+  .brand-panel { display: none; }
+  .form-panel { width: 100%; padding: 24px 20px; min-height: 100vh; }
+  .login-card { max-width: 420px; }
+  .login-card .mobile-logo { display: block; }
+}
+@media (max-width: 480px) {
+  .login-card { padding: 30px 22px; border-radius: 18px; }
+  .login-card h1 { font-size: 1.45rem; }
+}
+@media (max-width: 360px) {
+  .login-card { padding: 24px 16px; }
+  .login-card h1 { font-size: 1.35rem; }
+}
+</style>
+</head>
+<body>
+
+  <!-- ===== PANEL IZQUIERDO: MARCA ===== -->
+  <div class="brand-panel">
+    <div class="brand-content">
+      <div class="brand-logo">
+        <img src="../img/LOGOTIPO OFICIAL.png" alt="Aqua Nuestra" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="brand-logo-fallback">
+          <svg viewBox="0 0 44 44" fill="none"><path d="M22 4C22 4 8 18 8 28a14 14 0 0028 0C36 18 22 4 22 4Z" fill="url(#lg2)"/><defs><linearGradient id="lg2" x1="8" y1="4" x2="36" y2="42"><stop stop-color="#1E90FF"/><stop offset="1" stop-color="#5BC8F5"/></linearGradient></defs></svg>
+          <span class="brand-logo-text">AQUA NUESTRA</span>
+        </div>
+      </div>
+
+      <h2>Todo tu negocio de agua, en un solo panel.</h2>
+      <p class="brand-tagline">Administra pedidos, coordina entregas y mantén el control total de tu operación desde un solo lugar, en tiempo real.</p>
+
+      <div class="brand-points">
+        <div class="brand-point">
+          <div class="brand-point-icon"><i class="fas fa-bolt"></i></div>
+          <div class="brand-point-text">
+            <h5>Pedidos en tiempo real</h5>
+            <p>Visualiza y gestiona cada pedido al instante.</p>
+          </div>
+        </div>
+        <div class="brand-point">
+          <div class="brand-point-icon"><i class="fas fa-shield-halved"></i></div>
+          <div class="brand-point-text">
+            <h5>Acceso seguro por usuario</h5>
+            <p>Cada miembro del equipo con su propia sesión.</p>
+          </div>
+        </div>
+        <div class="brand-point">
+          <div class="brand-point-icon"><i class="fas fa-droplet"></i></div>
+          <div class="brand-point-text">
+            <h5>Control total de tu operación</h5>
+            <p>Desde el primer contacto hasta la entrega final.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <svg class="brand-wave" viewBox="0 0 600 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,60 C150,110 350,10 600,60 L600,120 L0,120 Z" fill="#1E90FF" opacity="0.12"/>
+      <path d="M0,80 C200,30 400,120 600,70 L600,120 L0,120 Z" fill="#5BC8F5" opacity="0.10"/>
+    </svg>
+  </div>
+
+  <!-- ===== PANEL DERECHO: FORMULARIO ===== -->
+  <div class="form-panel">
+    <div class="login-card">
+      <div class="mobile-logo">
+        <img src="../img/LOGOTIPO OFICIAL.png" alt="Aqua Nuestra" onerror="this.style.display='none'">
+      </div>
+
+      <h1>Bienvenido de nuevo</h1>
+      <p class="subtitle">Ingresa tus credenciales para acceder al panel.</p>
+
+      <div id="login-error">
+        <i class="fas fa-circle-exclamation"></i>
+        <span>Usuario o contraseña incorrectos.</span>
+      </div>
+
+      <div class="field-group" id="fg-user">
+        <label>Usuario</label>
+        <div class="input-icon-wrap">
+          <i class="fas fa-user field-icon"></i>
+          <input type="text" id="login-user" placeholder="Ingresa tu usuario" autocomplete="username" />
+        </div>
+      </div>
+
+      <div class="field-group" id="fg-pass">
+        <label>Contraseña</label>
+        <div class="input-icon-wrap">
+          <i class="fas fa-lock field-icon"></i>
+          <input type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password" style="padding-right:44px;" onkeydown="if(event.key==='Enter')doLogin()" />
+          <button type="button" class="toggle-pass-btn" id="toggle-pass" aria-label="Mostrar contraseña">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <label class="remember-wrap">
+          <input type="checkbox" id="login-remember" />
+          Recordarme
+        </label>
+        <a href="https://wa.me/51933711160" target="_blank" class="forgot-link">¿Olvidaste tu contraseña?</a>
+      </div>
+
+      <button class="btn-ice btn-ice-red btn-login-submit" id="btn-login" onclick="doLogin()">
+        Iniciar sesión
+      </button>
+
+      <div class="login-divider">o</div>
+      <div class="login-footer">
+        <a href="../index.html"><i class="fas fa-arrow-left"></i> Volver al inicio</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Credenciales demo: admin / aqua2026  —  gerente / agua1234
+    const USERS = { admin: 'aqua2026', gerente: 'agua1234' };
+
+    const passInput = document.getElementById('login-pass');
+    const togglePassBtn = document.getElementById('toggle-pass');
+    togglePassBtn.addEventListener('click', function () {
+      const icon = this.querySelector('i');
+      if (passInput.type === 'password') {
+        passInput.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        passInput.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    });
+
+    function marcarError(fgId, marcar) {
+      const fg = document.getElementById(fgId);
+      if (!fg) return;
+      if (marcar) {
+        fg.classList.add('has-error');
+        fg.classList.add('shake');
+        setTimeout(function () { fg.classList.remove('shake'); }, 420);
+      } else {
+        fg.classList.remove('has-error');
+      }
+    }
+
+    function doLogin() {
+      const u = document.getElementById('login-user').value.trim();
+      const p = passInput.value;
+      const err = document.getElementById('login-error');
+      const remember = document.getElementById('login-remember').checked;
+      const btn = document.getElementById('btn-login');
+
+      err.classList.remove('show');
+
+      let valido = true;
+      marcarError('fg-user', !u);
+      if (!u) valido = false;
+      marcarError('fg-pass', !p);
+      if (!p) valido = false;
+      if (!valido) return;
+
+      btn.disabled = true;
+      const textoOriginal = btn.innerHTML;
+      btn.innerHTML = 'Verificando…';
+
+      setTimeout(function () {
+        if (USERS[u] && USERS[u] === p) {
+          const store = remember ? localStorage : sessionStorage;
+          store.setItem('an_logged', '1');
+          store.setItem('an_user', u);
+          window.location.href = 'pedidos.html';
+        } else {
+          err.classList.add('show');
+          passInput.value = '';
+          marcarError('fg-user', false);
+          marcarError('fg-pass', true);
+          btn.disabled = false;
+          btn.innerHTML = textoOriginal;
+        }
+      }, 450);
+    }
+  </script>
+</body>
+</html>

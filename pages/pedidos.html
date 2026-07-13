@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+    <title>Aqua Nuestra – Pedidos</title>
+  
+    <!-- Favicon -->
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../img/iconcircular.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../img/iconcircular.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../img/iconcircular.pngg"> 
+  
+    <!-- Fuentes -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  
+    <!-- Estilos -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/panel.css" />
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="../img/LOGOTIPO OFICIAL.png" alt="Logo" onerror="this.style.display='none'">
+    </div>
+    <nav class="sidebar-nav">
+      <a href="pedidos.html" class="snav-item active"><i class="fas fa-box-open"></i><span>Pedidos</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="sidebar-user" id="sb-user">admin</div>
+      <a href="login.html" class="snav-item" onclick="sessionStorage.removeItem('an_logged');sessionStorage.removeItem('an_user');localStorage.removeItem('an_logged');localStorage.removeItem('an_user');"><i class="fas fa-sign-out-alt"></i><span>Salir</span></a>
+    </div>
+  </aside>
+
+  <main class="panel-main">
+    <header class="panel-topbar">
+      <div class="d-flex align-items-center gap-3">
+        <h2 class="panel-page-title"><i class="fas fa-box-open me-2 text-primary"></i>Gestión de Pedidos</h2>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <span class="badge-count"><i class="fas fa-shopping-cart me-1"></i><span id="total-pedidos">0</span> pedidos</span>
+        <button class="btn-panel-primary" id="btn-nuevo">
+          <i class="fas fa-plus me-1"></i> Nuevo Pedido
+        </button>
+      </div>
+    </header>
+
+    <div class="panel-card">
+      <div class="table-responsive">
+        <table id="tabla-pedidos" class="table table-bordered table-hover w-100">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Cliente</th>
+              <th>Teléfono</th>
+              <th>Producto</th>
+              <th>Cant</th>
+              <th>Dirección</th>
+              <th>Horario</th>
+              <th>Hora Entrega</th>
+              <th>Método Pago</th>
+              <th>Fecha Regist</th>
+              <th>Hora Regist</th>
+              <th>Estado</th>
+              <th style="width:100px">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-pedidos"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal fade" id="modal-pedido" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content panel-modal">
+        <form id="form-pedido" novalidate>
+          <div class="modal-header">
+            <h5 class="modal-title" id="modal-titulo"><i class="fas fa-plus-circle me-1"></i> Nuevo Pedido</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="pedido-id" />
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="panel-label">Cliente *</label>
+                <input type="text" class="panel-input form-control" id="p-cliente" required placeholder="Nombre del cliente" />
+                <div class="invalid-feedback">Campo obligatorio</div>
+              </div>
+              <div class="col-md-6">
+                <label class="panel-label">Teléfono *</label>
+                <input type="text" class="panel-input form-control" id="p-telefono" required maxlength="9" pattern="\d{9}" inputmode="numeric" />
+                <div class="invalid-feedback">Debe tener 9 dígitos</div>
+              </div>
+              <div class="col-md-6">
+                <label class="panel-label">Producto *</label>
+                <select class="panel-input form-select" id="p-producto" required>
+                  <option value="">Seleccionar...</option>
+                  <option>Bidón 20L – S/8.00</option>
+                  <option>Bidón 7L – S/4.00</option>
+                  <option>Botella 625ml – S/1.50</option>
+                  <option>Botella 1.5L – S/2.50</option>
+                  <option>Bolsa de Hielo 5kg – S/5.00</option>
+                  <option>Bolsa de Hielo 10kg – S/8.00</option>
+                </select>
+                <div class="invalid-feedback">Campo obligatorio</div>
+              </div>
+              <div class="col-md-3">
+                <label class="panel-label">Cantidad *</label>
+                <input type="number" class="panel-input form-control" id="p-cantidad" min="1" max="100" value="1" required />
+                <div class="invalid-feedback">Requerido</div>
+              </div>
+              <div class="col-md-3">
+                <label class="panel-label">Estado</label>
+                <select class="panel-input form-select" id="p-estado">
+                  <option value="Pendiente">Pendiente</option>
+                  <option value="En camino">En camino</option>
+                  <option value="Entregado">Entregado</option>
+                  <option value="Cancelado">Cancelado</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="panel-label">Horario</label>
+                <select class="panel-input form-select" id="p-horario">
+                  <option value="Ahora">⚡ Ahora</option>
+                  <option value="Programar">📅 Programar</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label class="panel-label">Fecha Programada</label>
+                <input type="date" class="panel-input form-control" id="p-fecha" />
+              </div>
+              <div class="col-md-3">
+                <label class="panel-label">Hora de Entrega</label>
+                <select class="panel-input form-select" id="p-hora">
+                  <option value="">--</option>
+                  <option value="07:00">07:00 am</option>
+                  <option value="07:30">07:30 am</option>
+                  <option value="08:00">08:00 am</option>
+                  <option value="08:30">08:30 am</option>
+                  <option value="09:00">09:00 am</option>
+                  <option value="09:30">09:30 am</option>
+                  <option value="10:00">10:00 am</option>
+                  <option value="10:30">10:30 am</option>
+                  <option value="11:00">11:00 am</option>
+                  <option value="11:30">11:30 am</option>
+                  <option value="12:00">12:00 pm</option>
+                  <option value="12:30">12:30 pm</option>
+                  <option value="13:00">01:00 pm</option>
+                  <option value="13:30">01:30 pm</option>
+                  <option value="14:00">02:00 pm</option>
+                  <option value="14:30">02:30 pm</option>
+                  <option value="15:00">03:00 pm</option>
+                  <option value="15:30">03:30 pm</option>
+                  <option value="16:00">04:00 pm</option>
+                  <option value="16:30">04:30 pm</option>
+                  <option value="17:00">05:00 pm</option>
+                  <option value="17:30">05:30 pm</option>
+                  <option value="18:00">06:00 pm</option>
+                  <option value="18:30">06:30 pm</option>
+                  <option value="19:00">07:00 pm</option>
+                  <option value="19:30">07:30 pm</option>
+                  <option value="20:00">08:00 pm</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="panel-label">Método de Pago</label>
+                <select class="panel-input form-select" id="p-metodopago">
+                  <option value="Contra entrega">🚚 Contra entrega</option>
+                  <option value="Yape">💜 Yape</option>
+                  <option value="Efectivo">💵 Efectivo</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="panel-label">Dirección de entrega</label>
+                <input type="text" class="panel-input form-control" id="p-direccion" />
+              </div>
+              <div class="col-12">
+                <label class="panel-label">Notas</label>
+                <textarea class="panel-input form-control" id="p-notas" rows="2"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i class="fas fa-times me-1"></i> Cancelar</button>
+            <button type="submit" class="btn-panel-primary" id="btn-guardar"><i class="fas fa-save me-1"></i> Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <a href="https://wa.me/51933711160" target="_blank" class="wsp-float"><svg viewBox="0 0 32 32" fill="none" width="28" height="28"><path d="M16 2C8.268 2 2 8.268 2 16c0 2.47.674 4.783 1.848 6.764L2 30l7.455-1.826A13.93 13.93 0 0016 30c7.732 0 14-6.268 14-14S23.732 2 16 2z" fill="#128C7E"/><path d="M22.5 19.5c-.3-.15-1.8-.9-2.1-1-.3-.1-.5-.15-.7.15-.2.3-.8 1-1 1.2-.18.2-.37.22-.67.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.18-.3-.02-.46.13-.61.13-.13.3-.34.45-.51.15-.17.2-.29.3-.49.1-.2.05-.37-.02-.52-.07-.15-.7-1.68-.96-2.3-.25-.6-.51-.52-.7-.53-.18-.01-.38-.01-.58-.01-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.49 1.7.62.72.23 1.37.2 1.89.12.58-.09 1.8-.73 2.05-1.44.25-.71.25-1.32.18-1.44-.07-.13-.26-.2-.55-.35z" fill="white"/></svg></a>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/pedidos.js"></script>
+</body>
+</html>
