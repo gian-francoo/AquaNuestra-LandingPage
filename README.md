@@ -55,19 +55,6 @@ El proyecto usa recursos CDN para varias dependencias:
 1. Abrir `index.html` en el navegador.
 2. Usar el menú para navegar entre secciones y realizar pedidos.
 
-### Opción 2: Servidor local recomendado
-
-Para evitar restricciones de navegación de archivos locales, usa un servidor HTTP simple.
-
-Ejemplo con Python:
-
-```bash
-cd "f:\integrador web\Trabajo final\AQ17\AquaNuestra"
-python -m http.server 8000
-```
-
-Luego abrir `http://localhost:8000`.
-
 ## Intranet y panel de pedidos
 
 1. Navegar a `pages/login.html`.
