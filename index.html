@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+    <meta
+      name="description"
+      content="Aqua Nuestra – Agua ozonizada premium. Delivery rápido en Chimbote y alrededores. Bidones, botellas y bolsas de hielo."
+    />
+  
+    <title>Aqua Nuestra</title>
+  
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/iconcircular.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="img/iconcircular.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/iconcircular.png"> 
+  
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  
+    <!-- Swiper -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+  
+    <!-- Estilos -->
+    <link rel="stylesheet" href="css/styles.css" />
+  
+    <!-- Bloqueo de flash incorrecto de tema -->
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("an_theme") === "light") {
+            document.documentElement.setAttribute("data-theme", "light");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar" role="navigation" aria-label="Menú principal">
+  <a href="index.html" class="nav-logo" aria-label="Inicio – Aqua Nuestra">
+    <img src="img/LOGOTIPO OFICIAL.png" alt="Aqua Nuestra" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+    <span class="nav-logo-fallback">
+      <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <path d="M22 4C22 4 8 18 8 28a14 14 0 0028 0C36 18 22 4 22 4Z" fill="url(#dg)"/>
+        <defs><linearGradient id="dg" x1="8" y1="4" x2="36" y2="42" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#1E90FF"/><stop offset="1" stop-color="#5BC8F5"/>
+        </linearGradient></defs>
+      </svg>
+      <span class="nav-logo-text">AQUA<span style="color:var(--rojo)">NUESTRA</span></span>
+    </span>
+  </a>
+  <ul class="nav-links" id="nav-links" role="list">
+    <!-- Botón cerrar dentro del panel (solo mobile) -->
+    <button class="nav-close" id="nav-close" aria-label="Cerrar menú">✕</button>
+    <li><a href="#productos" class="nav-link-item">Productos</a></li>
+    <li><a href="#nosotros" class="nav-link-item">Nosotros</a></li>
+    <li><a href="#galeria" class="nav-link-item">Galería</a></li>
+    <li><a href="#contacto" class="nav-link-item">Contacto</a></li>
+    <!-- Intranet solo visible en panel mobile -->
+    <li class="nav-mobile-intranet"><a href="pages/login.html" class="nav-link-item">Intranet</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar tema claro/oscuro">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/><path d="M12 1v3M12 20v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M1 12h3M20 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+    </button>
+    <a href="pages/login.html" class="btn-ice btn-nav nav-desktop-only">Intranet</a>
+    <a href="#pedidos" class="btn-ice btn-ice-red btn-nav">Pedir Ahora</a>
+  </div>
+  <!-- Hamburguesa: visible solo en mobile -->
+  <button class="nav-hamburger" id="nav-hamburger" aria-label="Abrir menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<!-- Backdrop offcanvas -->
+<div class="nav-backdrop" id="nav-backdrop"></div>
+
+<!-- ===== HERO ===== -->
+<section id="hero" aria-label="Presentación">
+  <div id="particles-js" aria-hidden="true"></div>
+  <canvas id="canvas-3d" aria-hidden="true"></canvas>
+  <div class="hero-bg-img" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">
+      <span class="line-blue">Agua Pura,</span>
+      <span class="line-red">Hielo Premium,</span>
+      <span class="line-white">Confianza Total</span>
+    </h1>
+    <div class="hero-btns">
+      <a href="#pedidos" class="btn-ice btn-ice-red btn-hero-cta">🛒 Hacer Pedido</a>
+      <a href="#nosotros" class="btn-ice btn-hero-sec">Conocer Más →</a>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">Scroll</div>
+</section>
+
+<!-- ===== STATS ===== -->
+<div class="stats-bar" role="region" aria-label="Estadísticas">
+  <div class="stat-item"><div class="stat-icon">👥</div><div class="stat-num" data-target="5000">0+</div><div class="stat-label">Clientes satisfechos</div></div>
+  <div class="stat-item"><div class="stat-icon">💧</div><div class="stat-num" data-target="100">0%</div><div class="stat-label">Agua certificada</div></div>
+  <div class="stat-item"><div class="stat-icon">🧊</div><div class="stat-num" data-target="100">0%</div><div class="stat-label">Hielo puro</div></div> 
+  <div class="stat-item"><div class="stat-icon">🏅</div><div class="stat-num" data-target="10">0+</div><div class="stat-label">Años de experiencia</div></div>
+</div>
+
+<!-- ===== PRODUCTOS ===== -->
+<section id="productos" aria-label="Catálogo de productos">
+  <div class="productos-header">
+    <div class="section-label">Catálogo</div>
+    <h2 class="section-title">Nuestros Productos</h2>
+    <p class="section-sub">Bidones, botellas y hielo de calidad certificada para tu hogar o negocio.</p>
+  </div>
+  <div class="swiper swiper-productos">
+    <div class="swiper-wrapper">
+
+      <div class="swiper-slide">
+        <div class="product-card">
+          <span class="product-badge">⭐ MÁS VENDIDO</span>
+          <div class="product-img-wrap">
+            <img class="product-photo" src="/img/bidon20litros.jpg" alt="Bidón 20 Litros de agua ozonizada" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="product-photo-fallback" aria-hidden="true">💧</div>
+            <div class="product-glow" aria-hidden="true"></div>
+          </div>
+          <div class="product-name">Bidón 20 L</div>
+          <div class="product-desc">Ideal para hogar y oficina. Ozonizado y sellado herméticamente.</div>
+          <div class="product-price">S/ 8.00</div>
+          <div class="product-unit">por bidón</div>
+          <a href="#pedidos" class="btn-ice btn-product" onclick="seleccionarProducto(event,'Bidón 20L – S/8.00')">Pedir Ahora</a>
+        </div>
+      </div>
+
+      <div class="swiper-slide">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img class="product-photo" src="/img/agua 7 litros.jpg" alt="Bidón 7 Litros de agua ozonizada" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="product-photo-fallback" aria-hidden="true">💧</div>
+            <div class="product-glow" aria-hidden="true"></div>
+          </div>
+          <div class="product-name">Bidón 7 L</div>
+          <div class="product-desc">Perfecto para familias pequeñas. Ligero y fácil de manejar.</div>
+          <div class="product-price">S/ 4.00</div>
+          <div class="product-unit">por bidón</div>
+          <a href="#pedidos" class="btn-ice btn-product" onclick="seleccionarProducto(event,'Bidón 7L – S/4.00')">Pedir Ahora</a>
+        </div>
+      </div>
+
+      <div class="swiper-slide">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img class="product-photo" src="img/botella625.png" alt="Botella de agua 625 ml" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="product-photo-fallback" aria-hidden="true">💧</div>
+            <div class="product-glow" aria-hidden="true"></div>
+          </div>
+          <div class="product-name">Botella 625 ml</div>
+          <div class="product-desc">Para llevar donde quieras. Hidratación pura al instante.</div>
+          <div class="product-price">S/ 1.50</div>
+          <div class="product-unit">por botella</div>
+          <a href="#pedidos" class="btn-ice btn-product" onclick="seleccionarProducto(event,'Botella 625ml – S/1.50')">Pedir Ahora</a>
+        </div>
+      </div>
+
+      <div class="swiper-slide">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img class="product-photo" src="/img/BOTELLA 1.5LITROS.png" alt="Botella de agua 1.5 Litros" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="product-photo-fallback" aria-hidden="true">💧</div>
+            <div class="product-glow" aria-hidden="true"></div>
+          </div>
+          <div class="product-name">Botella 1.5 L</div>
+          <div class="product-desc">Ideal para el trabajo o ejercicio. Ozonizada y sin BPA.</div>
+          <div class="product-price">S/ 2.50</div>
+          <div class="product-unit">por botella</div>
+          <a href="#pedidos" class="btn-ice btn-product" onclick="seleccionarProducto(event,'Botella 1.5L – S/2.50')">Pedir Ahora</a>
+        </div>
+      </div>
+
+      <div class="swiper-slide">
+        <div class="product-card">
+          <span class="product-badge badge-blue">🧊 NUEVO</span>
+          <div class="product-img-wrap">
+            <img class="product-photo" src="img/HIELO AQUA NUESTRA.jpg" alt="Bolsa de Hielo 5 kg" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="product-photo-fallback" aria-hidden="true">🧊</div>
+            <div class="product-glow" aria-hidden="true"></div>
+          </div>
+          <div class="product-name">Bolsa de Hielo 5 kg</div>
+          <div class="product-desc">Hielo en cubos, ideal para eventos y uso diario en casa.</div>
+          <div class="product-price">S/ 5.00</div>
+          <div class="product-unit">por bolsa</div>
+          <a href="#pedidos" class="btn-ice btn-product" onclick="seleccionarProducto(event,'Bolsa de Hielo 5kg – S/5.00')">Pedir Ahora</a>
+        </div>
+      </div>
+
+      <div class="swiper-slide">
+        <div class="product-card">
+          <span class="product-badge badge-blue">🧊 NUEVO</span>
+          <div class="product-img-wrap">
+            <img class="product-photo" src="img/hielo10k.jpg" alt="Bolsa de Hielo 10 kg" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="product-photo-fallback" aria-hidden="true">🧊</div>
+            <div class="product-glow" aria-hidden="true"></div>
+          </div>
+          <div class="product-name">Bolsa de Hielo 10 kg</div>
+          <div class="product-desc">La opción ideal para fiestas, negocios y pedidos grandes.</div>
+          <div class="product-price">S/ 8.00</div>
+          <div class="product-unit">por bolsa</div>
+          <a href="#pedidos" class="btn-ice btn-product" onclick="seleccionarProducto(event,'Bolsa de Hielo 10kg – S/8.00')">Pedir Ahora</a>
+        </div>
+      </div>
+
+    </div>
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-next" aria-label="Siguiente producto"></div>
+    <div class="swiper-button-prev" aria-label="Producto anterior"></div>
+  </div>
+</section>
+
+<!-- ===== NOSOTROS ===== -->
+<section id="nosotros" aria-label="Sobre Aqua Nuestra">
+  <div class="nosotros-visual">
+    <div class="nosotros-main-card">
+      <img src="/img/AGUA CRISTALINA.gif" alt="Planta de agua Aqua Nuestra" loading="lazy" style="width:100%;height:100%;object-fit:cover;opacity:0.60;border-radius:24px;" onerror="this.style.display='none'">
+      <img src="img/LOGOTIPO OFICIAL.png" alt="Logo oficial Aqua Nuestra" loading="lazy" style="position:absolute;width:200px;height:auto;opacity:0.92;border-radius:10px;" onerror="this.style.display='none'">
+    </div>
+    <div class="float-stat float-stat-1">
+      <div class="float-stat-num">20K+</div>
+      <div class="float-stat-txt">Bidones entregados</div>
+    </div>
+    <div class="float-stat float-stat-2">
+      <div class="float-stat-num">99.9%</div>
+      <div class="float-stat-txt">Pureza garantizada</div>
+    </div>
+  </div>
+  <div class="nosotros-text">
+    <div class="section-label">Sobre Nosotros</div>
+    <h2 class="section-title">Más de una década<br>purificando tu agua</h2>
+    <p class="section-sub">Somos una empresa chimbotana dedicada a proveer agua ozonizada de la más alta calidad. Nuestro proceso elimina el 99.9% de bacterias y virus sin alterar el sabor natural.</p>
+    <div class="nosotros-features">
+      <div class="feature-row">
+        <div class="feature-icon" aria-hidden="true">🔬</div>
+        <div class="feature-text">
+          <h4>Tecnología de Ozonización</h4>
+          <p>Proceso certificado que elimina patógenos sin químicos adicionales.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-icon" aria-hidden="true">🚚</div>
+        <div class="feature-text">
+          <h4>Delivery Rápido</h4>
+          <p>Entrega el mismo día en Chimbote y zonas aledañas.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-icon" aria-hidden="true">💎</div>
+        <div class="feature-text">
+          <h4>Calidad Garantizada</h4>
+          <p>Cada lote pasa por control de calidad antes de distribución.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALERÍA ===== -->
+<section id="galeria" aria-label="Galería de imágenes">
+  <div class="productos-header">
+    <div class="section-label">Conócenos</div>
+    <h2 class="section-title">Galería</h2>
+    <p class="section-sub">Un vistazo a nuestras instalaciones, proceso de ozonización y equipo de trabajo.</p>
+  </div>
+  <div class="galeria-grid" role="list">
+    <div class="galeria-item" role="listitem" data-caption="Nuestras instalaciones de purificación y ozonización, donde garantizamos la más alta calidad del agua." onclick="abrirGaleria('img/INSTALACIONES.png', this.dataset.caption)" tabindex="0" aria-label="Galería imagen 1" onkeydown="if(event.key==='Enter')abrirGaleria('img/INSTALACIONES.png', this.dataset.caption)">
+      <img src="img/INSTALACIONES.png" alt="Instalaciones Aqua Nuestra 1" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="galeria-fallback" aria-hidden="true">💧</div>
+      <div class="galeria-item-zoom" aria-hidden="true">🔍</div>
+    </div>
+    <div class="galeria-item" role="listitem" data-caption="Nuestro equipo de reparto listo para llevar agua ozonizada fresca directo a tu puerta en Chimbote." onclick="abrirGaleria('img/trabajadores.png', this.dataset.caption)" tabindex="0" aria-label="Galería imagen 2" onkeydown="if(event.key==='Enter')abrirGaleria('img/trabajadores.png', this.dataset.caption)">
+      <img src="img/trabajadores.png" alt="Instalaciones Aqua Nuestra 2" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="galeria-fallback" aria-hidden="true">💧</div>
+      <div class="galeria-item-zoom" aria-hidden="true">🔍</div>
+    </div>
+    <div class="galeria-item" role="listitem" data-caption="Nuestro equipo de reparto listo para llevar agua ozonizada fresca directo a tu puerta en Nuevo Chimbote." onclick="abrirGaleria('img/delivery2.jpg', this.dataset.caption)" tabindex="0" aria-label="Galería imagen 3" onkeydown="if(event.key==='Enter')abrirGaleria('img/delivery2.jpg', this.dataset.caption)">
+      <img src="img/delivery2.jpg" alt="Instalaciones Aqua Nuestra 3" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="galeria-fallback" aria-hidden="true">💧</div>
+      <div class="galeria-item-zoom" aria-hidden="true">🔍</div>
+    </div>
+    <div class="galeria-item" role="listitem" data-caption="Clientes satisfechos en Chimbote y alrededores confían en Aqua Nuestra para su hidratación diaria." onclick="abrirGaleria('img/Delivery.jpg', this.dataset.caption)" tabindex="0" aria-label="Galería imagen 4" onkeydown="if(event.key==='Enter')abrirGaleria('img/Delivery.jpg', this.dataset.caption)">
+      <img src="img/Delivery.jpg" alt="Instalaciones Aqua Nuestra 4" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="galeria-fallback" aria-hidden="true">💧</div>
+      <div class="galeria-item-zoom" aria-hidden="true">🔍</div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox galería -->
+<div class="galeria-lightbox" id="galeria-lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada" onclick="cerrarGaleria()">
+  <button class="galeria-lightbox-close" type="button" aria-label="Cerrar imagen" onclick="cerrarGaleria()">✕</button>
+  <img id="galeria-lightbox-img" src="" alt="Vista ampliada">
+  <div class="galeria-lightbox-caption" id="galeria-caption" style="display:none;"></div>
+</div>
+
+<!-- ===== PEDIDOS ===== -->
+<section id="pedidos" aria-label="Formulario de pedido">
+  <div class="pedidos-header">
+    <div class="section-label">Ordena Ahora</div>
+    <h2 class="section-title">Haz Tu Pedido</h2>
+    <p class="section-sub">Completa el formulario y nos comunicaremos contigo para confirmar.</p>
+  </div>
+  <div class="pedidos-grid">
+    <div class="pedido-form">
+
+      <!-- SUPER RÁPIDA toggle -->
+      <div class="super-rapida-wrap" id="super-rapida-wrap">
+        <button type="button" class="super-rapida-btn" id="btn-super-rapida" aria-pressed="false">
+          <span class="sr-icon">🚀</span>
+          <span class="sr-label">
+            <strong>Entrega Súper Rápida</strong>
+            <small>Prioridad máxima · Recargo <span id="sr-label-costo">+S/ 5.00</span></small>
+          </span>
+          <span class="sr-toggle" aria-hidden="true"></span>
+        </button>
+        <div class="sr-badge" id="sr-badge" style="display:none;">
+          ⚡ Recargo por prioridad: <strong id="sr-badge-monto">S/ 5.00</strong>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group" id="fg-nombre">
+          <label for="p-nombre">Nombre <span aria-hidden="true">*</span></label>
+          <input type="text" id="p-nombre" name="nombre" placeholder="Tu nombre completo" autocomplete="given-name" required />
+          <span class="form-error-msg" role="alert">Ingresa tu nombre completo.</span>
+        </div>
+        <div class="form-group" id="fg-telefono">
+          <label for="p-telefono">Teléfono <span aria-hidden="true">*</span></label>
+          <input type="tel" id="p-telefono" name="telefono" placeholder="9XXXXXXXX" maxlength="9" inputmode="numeric" pattern="[0-9]{9}" autocomplete="tel" required />
+          <span class="form-error-msg" role="alert">Debe tener exactamente 9 dígitos.</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="p-direccion">Dirección de Entrega</label>
+        <div class="dir-wrap">
+          <input type="text" id="p-direccion" name="direccion" placeholder="Jr. / Av. / Urb..." autocomplete="street-address" />
+          <button type="button" class="btn-ubicacion" id="btn-ubicacion" onclick="detectarUbicacion()" title="Detectar mi ubicación">
+            📍 Detectar
+          </button>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group" id="fg-producto">
+          <label for="p-producto">Producto <span aria-hidden="true">*</span></label>
+          <select id="p-producto" name="producto" required aria-required="true">
+            <option value="">Seleccionar...</option>
+            <option value="Bidón 20L – S/8.00">Bidón 20 L – S/ 8.00</option>
+            <option value="Bidón 7L – S/4.00">Bidón 7 L – S/ 4.00</option>
+            <option value="Botella 625ml – S/1.50">Botella 625 ml – S/ 1.50</option>
+            <option value="Botella 1.5L – S/2.50">Botella 1.5 L – S/ 2.50</option>
+            <option value="Bolsa de Hielo 5kg – S/5.00">Bolsa de Hielo 5 kg – S/ 5.00</option>
+            <option value="Bolsa de Hielo 10kg – S/8.00">Bolsa de Hielo 10 kg – S/ 8.00</option>
+          </select>
+          <span class="form-error-msg" role="alert">Selecciona un producto.</span>
+        </div>
+        <div class="form-group">
+          <label for="p-cantidad">Cantidad</label>
+          <div class="qty-stepper" role="group" aria-label="Selector de cantidad">
+            <button type="button" class="qty-btn" id="qty-minus" aria-label="Disminuir cantidad">−</button>
+            <input type="number" id="p-cantidad" name="cantidad" min="1" max="100" value="1" aria-label="Cantidad" />
+            <button type="button" class="qty-btn" id="qty-plus" aria-label="Aumentar cantidad">+</button>
+          </div>
+          <span class="qty-hint">Máximo 100 unidades.</span>
+        </div>
+      </div>
+
+      <!-- Cuándo lo necesitas -->
+      <div class="form-group">
+        <label>¿Cuándo lo necesitas?</label>
+        <div class="horario-pills" role="group" aria-label="Seleccionar horario">
+          <button type="button" class="horario-pill active" data-valor="Ahora">⚡ Ahora</button>
+          <button type="button" class="horario-pill" data-valor="Programar">📅 Programar</button>
+        </div>
+
+        <!-- Fecha + hora programada (aparecen al seleccionar ≠ Ahora) -->
+        <div class="fecha-programada-wrap" id="fecha-wrap">
+          <div class="fecha-hora-grid">
+            <div class="form-group" id="fg-fecha">
+              <label for="p-fecha">Fecha programada</label>
+              <input type="date" id="p-fecha" name="fecha" />
+              <span class="form-error-msg" role="alert" id="fecha-error-msg">Selecciona una fecha válida.</span>
+            </div>
+            <div class="form-group" id="fg-hora">
+              <label for="p-hora">Hora de entrega <span aria-hidden="true">*</span></label>
+              <select id="p-hora" name="hora" aria-required="true">
+                <option value="">Seleccionar hora...</option>
+                <option value="07:00">07:00 am</option>
+                <option value="07:30">07:30 am</option>
+                <option value="08:00">08:00 am</option>
+                <option value="08:30">08:30 am</option>
+                <option value="09:00">09:00 am</option>
+                <option value="09:30">09:30 am</option>
+                <option value="10:00">10:00 am</option>
+                <option value="10:30">10:30 am</option>
+                <option value="11:00">11:00 am</option>
+                <option value="11:30">11:30 am</option>
+                <option value="12:00">12:00 pm</option>
+                <option value="12:30">12:30 pm</option>
+                <option value="13:00">01:00 pm</option>
+                <option value="13:30">01:30 pm</option>
+                <option value="14:00">02:00 pm</option>
+                <option value="14:30">02:30 pm</option>
+                <option value="15:00">03:00 pm</option>
+                <option value="15:30">03:30 pm</option>
+                <option value="16:00">04:00 pm</option>
+                <option value="16:30">04:30 pm</option>
+                <option value="17:00">05:00 pm</option>
+                <option value="17:30">05:30 pm</option>
+                <option value="18:00">06:00 pm</option>
+                <option value="18:30">06:30 pm</option>
+                <option value="19:00">07:00 pm</option>
+                <option value="19:30">07:30 pm</option>
+                <option value="20:00">08:00 pm</option>
+              </select>
+              <span class="form-error-msg" role="alert">Selecciona una hora de entrega.</span>
+            </div>
+          </div>
+          <!-- Mensaje informativo de fecha -->
+          <div class="fecha-info-msg" role="note">
+            <span>📅</span> Realice su pedido con <strong>anticipación</strong> para garantizar la disponibilidad del servicio. Atendemos de Lunes a Sábado: 7:00 am – 8:00 pm.
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Método de Pago <span aria-hidden="true">*</span></label>
+        <div class="pago-options" role="group" aria-label="Método de pago">
+          <label class="pago-option">
+            <input type="radio" name="p-pago" value="Contra entrega" checked />
+            🚚 Contra entrega
+          </label>
+          <label class="pago-option">
+            <input type="radio" name="p-pago" value="Yape" />
+            💜 Yape
+          </label>
+          <label class="pago-option">
+            <input type="radio" name="p-pago" value="Efectivo" />
+            💵 Efectivo
+          </label>
+        </div>
+        <div class="yape-info" id="yape-info">
+          Realiza tu pago al número:<br>
+          <span class="yape-num">📱 +51 933 711 160</span>
+          <small style="display:block;margin-top:6px;opacity:.7">Envía el comprobante por WhatsApp al confirmar tu pedido.</small>
+          <img src="img/yapeqr.jpg" alt="">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="p-notas">Notas Adicionales</label>
+        <textarea id="p-notas" name="notas" placeholder="Referencia de tu dirección, instrucciones especiales, etc." rows="3"></textarea>
+      </div>
+
+      <!-- Subtotal -->
+      <div class="pedido-subtotal" role="status" aria-live="polite">
+        <div class="subtotal-linea">
+          <span>Subtotal producto</span>
+          <span id="subtotal-producto">S/ 0.00</span>
+        </div>
+        <div class="subtotal-linea sr-recargo-row" id="sr-recargo-row" style="display:none;">
+          <span>⚡ Recargo Súper Rápida</span>
+          <span id="subtotal-sr">S/ 5.00</span>
+        </div>
+        <div class="subtotal-total">
+          <span>Total estimado</span>
+          <strong id="pedido-total">S/ 0.00</strong>
+        </div>
+      </div>
+
+      <button class="btn-pedido-cta" id="btn-confirmar-pedido" type="button" onclick="enviarPedidoLP()">
+        💧 Confirmar Pedido
+      </button>
+    </div>
+
+    <!-- Info lateral -->
+    <div class="pedido-info" id="contacto">
+      <div class="info-card">
+        <h4>📍 Ubicación</h4>
+        <p>JR. JIMBE LOTE 2, MZA. H<br>URB. BUENOS AIRES<br>Chimbote, Perú 02711</p>
+        <div style="margin-top:14px;border-radius:12px;overflow:hidden;height:155px;">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4918.978968477436!2d-78.54313599999999!3d-9.1285659!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91ab8553d52e093f%3A0xd3bdde69541fe935!2sAgua%20fresh%20%26%20aqua%20nuestra!5e1!3m2!1ses-419!2spe!4v1782528681767!5m2!1ses-419!2spe" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            width="100%" height="155" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ubicación Aqua Nuestra"></iframe>
+        </div>
+      </div>
+      <div class="info-card">
+        <h4>📞 Contacto</h4>
+        <div class="contact-item"><span class="contact-icon">📱</span><a href="https://wa.me/51933711160" target="_blank" rel="noopener noreferrer" style="color:var(--azul-hielo);text-decoration:none;">+51 933 711 160</a></div>
+        <div class="contact-item"><span class="contact-icon">✉️</span><a href="mailto:aquanuestrasac@gmail.com" style="color:var(--azul-hielo);text-decoration:none;">aquanuestrasac@gmail.com</a></div>
+      </div>
+      <div class="info-card">
+        <h4>⏰ Horario de Atención</h4>
+        <p>Lun – Sáb: 7:00 am – 8:00 pm<br>Domingos: 8:00 am – 2:00 pm<br><strong>Delivery disponible todo el día.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer role="contentinfo">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <img src="img/LOGOTIPO_OFICIAL.png" alt="Aqua Nuestra" style="height:48px;margin-bottom:10px;" loading="lazy" onerror="this.style.display='none'">
+      <div class="footer-brand-name">AQUA NUESTRA</div>
+      <p>Agua ozonizada de la más alta calidad para tu familia y empresa.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Navegación</h5>
+      <ul>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="pages/login.html">Intranet</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contacto</h5>
+      <ul>
+        <li><a href="https://wa.me/51933711160" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+        <li><a href="mailto:aquanuestrasac@gmail.com">Email</a></li>
+        <li><a href="#contacto">Ubicación</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Aqua Nuestra S.A.C. — Todos los derechos reservados</span>
+    <span class="footer-copy">Chimbote, Perú</span>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/51933711160" target="_blank" rel="noopener noreferrer" class="wsp-float" title="Escríbenos por WhatsApp" aria-label="Contactar por WhatsApp">
+  <svg viewBox="0 0 32 32" fill="none" width="28" height="28" aria-hidden="true">
+    <path d="M16 2C8.268 2 2 8.268 2 16c0 2.47.674 4.783 1.848 6.764L2 30l7.455-1.826A13.93 13.93 0 0016 30c7.732 0 14-6.268 14-14S23.732 2 16 2z" fill="#128C7E"/>
+    <path d="M22.5 19.5c-.3-.15-1.8-.9-2.1-1-.3-.1-.5-.15-.7.15-.2.3-.8 1-1 1.2-.18.2-.37.22-.67.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.18-.3-.02-.46.13-.61.13-.13.3-.34.45-.51.15-.17.2-.29.3-.49.1-.2.05-.37-.02-.52-.07-.15-.7-1.68-.96-2.3-.25-.6-.51-.52-.7-.53-.18-.01-.38-.01-.58-.01-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.49 1.7.62.72.23 1.37.2 1.89.12.58-.09 1.8-.73 2.05-1.44.25-.71.25-1.32.18-1.44-.07-.13-.26-.2-.55-.35z" fill="white"/>
+  </svg>
+</a>
+
+<!-- ===== SCRIPTS ===== -->
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="js/main.js"></script>
+<script>
+/* ============================================================
+   AQUA NUESTRA – Lógica del formulario de pedido
+   ============================================================ */
+
+/* --- Constante costo Súper Rápida (configurable) --- */
+var COSTO_SUPER_RAPIDA = 5.00;
+var superRapidaActiva = false;
+
+/* --- Calcular fechas límite --- */
+function fechaHoy() {
+  var d = new Date();
+  return d.toISOString().split('T')[0]; // yyyy-mm-dd
+}
+function fechaMaxima() {
+  var d = new Date();
+  d.setFullYear(d.getFullYear() + 1);
+  return d.toISOString().split('T')[0];
+}
+
+/* --- Inicializar restricciones del campo fecha --- */
+(function initFechaLimits() {
+  var fi = document.getElementById('p-fecha');
+  if (!fi) return;
+  fi.setAttribute('min', fechaHoy());
+  fi.setAttribute('max', fechaMaxima());
+})();
+
+/* --- Parsear precio del producto --- */
+function parsePrecio(valorProducto) {
+  var m = valorProducto.match(/S\/\s?([\d.]+)/);
+  return m ? parseFloat(m[1]) : 0;
+}
+
+/* --- Actualizar subtotal en vivo --- */
+function actualizarSubtotal() {
+  var producto = document.getElementById('p-producto').value;
+  var cantidad = parseInt(document.getElementById('p-cantidad').value, 10) || 0;
+  var precio = producto ? parsePrecio(producto) : 0;
+  var subtotalBase = precio * cantidad;
+  var recargo = superRapidaActiva ? COSTO_SUPER_RAPIDA : 0;
+  var total = subtotalBase + recargo;
+
+  document.getElementById('subtotal-producto').textContent = 'S/ ' + subtotalBase.toFixed(2);
+  document.getElementById('pedido-total').textContent = 'S/ ' + total.toFixed(2);
+
+  var recargoRow = document.getElementById('sr-recargo-row');
+  if (recargoRow) recargoRow.style.display = superRapidaActiva ? 'flex' : 'none';
+}
+
+/* --- Súper Rápida toggle --- */
+var btnSR = document.getElementById('btn-super-rapida');
+var srBadge = document.getElementById('sr-badge');
+
+if (btnSR) {
+  btnSR.addEventListener('click', function () {
+    superRapidaActiva = !superRapidaActiva;
+    btnSR.classList.toggle('active', superRapidaActiva);
+    btnSR.setAttribute('aria-pressed', superRapidaActiva ? 'true' : 'false');
+    if (srBadge) srBadge.style.display = superRapidaActiva ? 'block' : 'none';
+    actualizarSubtotal();
+  });
+}
+
+/* --- Stepper de cantidad --- */
+var qtyInput = document.getElementById('p-cantidad');
+
+document.getElementById('qty-minus').addEventListener('click', function () {
+  var v = Math.max(1, (parseInt(qtyInput.value, 10) || 1) - 1);
+  qtyInput.value = v;
+  actualizarSubtotal();
+});
+
+document.getElementById('qty-plus').addEventListener('click', function () {
+  var v = Math.min(100, (parseInt(qtyInput.value, 10) || 1) + 1);
+  qtyInput.value = v;
+  actualizarSubtotal();
+});
+
+qtyInput.addEventListener('input', function () {
+  this.value = this.value.replace(/[^0-9]/g, '').slice(0, 3);
+});
+
+qtyInput.addEventListener('blur', function () {
+  var v = parseInt(this.value, 10);
+  if (isNaN(v) || v < 1) v = 1;
+  if (v > 100) v = 100;
+  this.value = v;
+  actualizarSubtotal();
+});
+
+document.getElementById('p-producto').addEventListener('change', actualizarSubtotal);
+
+/* --- Filtro de teléfono: solo dígitos, máx 9 --- */
+document.getElementById('p-telefono').addEventListener('input', function () {
+  this.value = this.value.replace(/[^0-9]/g, '').slice(0, 9);
+});
+
+/* --- Horario pills + fecha/hora programada --- */
+var horarioPills = document.querySelectorAll('.horario-pill');
+var fechaWrap = document.getElementById('fecha-wrap');
+var fechaInput = document.getElementById('p-fecha');
+var horaInput = document.getElementById('p-hora');
+
+horarioPills.forEach(function (pill) {
+  pill.addEventListener('click', function () {
+    horarioPills.forEach(function (p) { p.classList.remove('active'); });
+    this.classList.add('active');
+    if (this.dataset.valor === 'Ahora') {
+      fechaWrap.classList.remove('show');
+      fechaInput.value = '';
+      if (horaInput) horaInput.value = '';
+    } else {
+      fechaWrap.classList.add('show');
+    }
+  });
+});
+
+/* --- Validación de fecha en tiempo real --- */
+if (fechaInput) {
+  fechaInput.addEventListener('change', function () {
+    var errMsg = document.getElementById('fecha-error-msg');
+    var fg = document.getElementById('fg-fecha');
+    var valFecha = this.value;
+    var msgTexto = '';
+    if (valFecha) {
+      var sel = new Date(valFecha + 'T00:00:00');
+      var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+      var max = new Date(); max.setFullYear(max.getFullYear() + 1); max.setHours(0, 0, 0, 0);
+      if (sel < hoy) {
+        msgTexto = 'No se permiten fechas pasadas.';
+      } else if (sel > max) {
+        msgTexto = 'La fecha no puede exceder 1 año desde hoy.';
+      }
+    }
+    if (msgTexto) {
+      if (errMsg) errMsg.textContent = msgTexto;
+      if (fg) { fg.classList.add('has-error'); fg.classList.add('shake'); setTimeout(function(){ fg.classList.remove('shake'); }, 420); }
+      this.value = '';
+    } else {
+      if (fg) fg.classList.remove('has-error');
+    }
+  });
+}
+
+function horarioSeleccionado() {
+  var activo = document.querySelector('.horario-pill.active');
+  return activo ? activo.dataset.valor : 'Ahora';
+}
+
+/* --- Autoselección desde el carrusel --- */
+function seleccionarProducto(e, valor) {
+  if (e) e.preventDefault();
+  var select = document.getElementById('p-producto');
+  select.value = valor;
+  actualizarSubtotal();
+  document.getElementById('fg-producto').classList.remove('has-error');
+  select.classList.add('flash-highlight');
+  setTimeout(function () { select.classList.remove('flash-highlight'); }, 900);
+  document.getElementById('pedidos').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(function () { var n = document.getElementById('p-nombre'); if (n) n.focus(); }, 650);
+}
+
+/* --- Helper de error inline --- */
+function marcarError(fgId, marcar) {
+  var fg = document.getElementById(fgId);
+  if (!fg) return;
+  if (marcar) {
+    fg.classList.add('has-error');
+    fg.classList.add('shake');
+    setTimeout(function () { fg.classList.remove('shake'); }, 420);
+  } else {
+    fg.classList.remove('has-error');
+  }
+}
+
+/* --- Validar fecha (retorna mensaje o null) --- */
+function validarFecha(val) {
+  if (!val) return 'Selecciona una fecha.';
+  var sel = new Date(val + 'T00:00:00');
+  var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  var max = new Date(); max.setFullYear(max.getFullYear() + 1); max.setHours(0, 0, 0, 0);
+  if (sel < hoy) return 'No se permiten fechas pasadas.';
+  if (sel > max) return 'La fecha no puede exceder 1 año desde hoy.';
+  return null;
+}
+
+/* --- Envío del pedido rápido --- */
+function enviarPedidoLP() {
+  var nombre = document.getElementById('p-nombre').value.trim();
+  var telefono = document.getElementById('p-telefono').value.trim();
+  var direccion = document.getElementById('p-direccion').value.trim();
+  var producto = document.getElementById('p-producto').value;
+  var cantidad = Math.min(100, Math.max(1, parseInt(document.getElementById('p-cantidad').value, 10) || 1));
+  document.getElementById('p-cantidad').value = cantidad;
+  var notas = document.getElementById('p-notas').value.trim();
+  var pagoEl = document.querySelector('input[name="p-pago"]:checked');
+  var metodoPago = pagoEl ? pagoEl.value : 'Contra entrega';
+  var horario = horarioSeleccionado();
+  var fechaProgramada = '';
+  var horaEntrega = '';
+
+  var valido = true;
+  var errores = [];
+
+  marcarError('fg-nombre', !nombre);
+  if (!nombre) { valido = false; errores.push('Nombre'); }
+
+  var telOk = telefono.length === 9;
+  marcarError('fg-telefono', !telOk);
+  if (!telOk) { valido = false; errores.push('Teléfono (9 dígitos)'); }
+
+  marcarError('fg-producto', !producto);
+  if (!producto) { valido = false; errores.push('Producto'); }
+
+  // Validar fecha y hora cuando no es "Ahora"
+  if (horario !== 'Ahora') {
+    var fechaVal = fechaInput ? fechaInput.value : '';
+    var fechaErr = validarFecha(fechaVal);
+    var fgFecha = document.getElementById('fg-fecha');
+    if (fechaErr) {
+      if (fgFecha) {
+        fgFecha.classList.add('has-error');
+        fgFecha.classList.add('shake');
+        setTimeout(function(){ fgFecha.classList.remove('shake'); }, 420);
+        var errEl = document.getElementById('fecha-error-msg');
+        if (errEl) errEl.textContent = fechaErr;
+      }
+      valido = false;
+      errores.push('Fecha válida');
+    } else {
+      if (fgFecha) fgFecha.classList.remove('has-error');
+      fechaProgramada = fechaVal;
+    }
+    // Validar hora
+    var horaVal = horaInput ? horaInput.value : '';
+    var fgHora = document.getElementById('fg-hora');
+    if (!horaVal) {
+      if (fgHora) { fgHora.classList.add('has-error'); fgHora.classList.add('shake'); setTimeout(function(){ fgHora.classList.remove('shake'); }, 420); }
+      valido = false;
+      errores.push('Hora de entrega');
+    } else {
+      if (fgHora) fgHora.classList.remove('has-error');
+      horaEntrega = horaVal;
+    }
+  }
+
+  if (!valido) {
+    var msg = 'Por favor completa correctamente: ' + errores.join(', ') + '.';
+    if (typeof Swal !== 'undefined') {
+      Swal.fire({ icon: 'warning', title: 'Faltan datos', text: msg, confirmButtonColor: '#1E90FF', background: '#0d2040', color: '#F0F8FF' });
+    } else {
+      alert(msg);
+    }
+    return;
+  }
+
+  var btn = document.getElementById('btn-confirmar-pedido');
+  btn.disabled = true;
+  btn.textContent = 'Enviando…';
+
+  var totalEstimado = (producto ? parsePrecio(producto) : 0) * cantidad + (superRapidaActiva ? COSTO_SUPER_RAPIDA : 0);
+  var pedido = { nombre: nombre, telefono: telefono, direccion: direccion, producto: producto, cantidad: cantidad, notas: notas, horario: horario, fechaProgramada: fechaProgramada, horaEntrega: horaEntrega, superRapida: superRapidaActiva, totalEstimado: totalEstimado, metodoPago: metodoPago };
+  try { localStorage.setItem('pedido_rapido', JSON.stringify(pedido)); } catch(e) {}
+
+  setTimeout(function () { window.location.href = 'pages/gracias.html'; }, 500);
+}
+
+/* --- Tema claro / oscuro --- */
+var themeToggleBtn = document.getElementById('theme-toggle');
+function setTheme(theme) {
+  if (theme === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+  }
+  try { localStorage.setItem('an_theme', theme); } catch (e) {}
+}
+if (themeToggleBtn) {
+  themeToggleBtn.addEventListener('click', function () {
+    var actual = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    setTheme(actual === 'light' ? 'dark' : 'light');
+  });
+}
+
+/* --- Hamburger / Offcanvas mobile nav --- */
+(function () {
+  var hamburger = document.getElementById('nav-hamburger');
+  var navPanel  = document.getElementById('nav-links');
+  var backdrop  = document.getElementById('nav-backdrop');
+  var closeBtn  = document.getElementById('nav-close');
+
+  function openNav() {
+    navPanel.classList.add('open');
+    backdrop.classList.add('show');
+    hamburger.classList.add('open');
+    hamburger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeNav() {
+    navPanel.classList.remove('open');
+    backdrop.classList.remove('show');
+    hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  if (hamburger) hamburger.addEventListener('click', function () {
+    navPanel.classList.contains('open') ? closeNav() : openNav();
+  });
+
+  if (closeBtn)  closeBtn.addEventListener('click', closeNav);
+  if (backdrop)  backdrop.addEventListener('click', closeNav);
+
+  /* Cerrar al hacer clic en cualquier enlace del panel */
+  if (navPanel) {
+    navPanel.querySelectorAll('a.nav-link-item').forEach(function (a) {
+      a.addEventListener('click', closeNav);
+    });
+  }
+
+  /* Cerrar con tecla Escape */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeNav();
+  });
+})();
+
+/* --- Galería lightbox --- */
+function abrirGaleria(src, caption) {
+  var lb  = document.getElementById('galeria-lightbox');
+  var img = document.getElementById('galeria-lightbox-img');
+  var cap = document.getElementById('galeria-caption');
+  if (img) img.src = src;
+  if (cap) { cap.textContent = caption || ''; cap.style.display = caption ? 'block' : 'none'; }
+  if (lb)  lb.classList.add('show');
+}
+function cerrarGaleria() {
+  var lb = document.getElementById('galeria-lightbox');
+  if (lb) lb.classList.remove('show');
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') cerrarGaleria();
+});
+
+/* --- Método de pago: mostrar info Yape --- */
+document.querySelectorAll('input[name="p-pago"]').forEach(function(radio) {
+  radio.addEventListener('change', function () {
+    var yi = document.getElementById('yape-info');
+    if (yi) yi.classList.toggle('show', this.value === 'Yape');
+  });
+});
+
+/* --- Detectar ubicación --- */
+function detectarUbicacion() {
+  if (!navigator.geolocation) { alert('Tu navegador no soporta geolocalización.'); return; }
+  var btn = document.getElementById('btn-ubicacion');
+  btn.textContent = '⏳ Detectando...';
+  btn.disabled = true;
+  navigator.geolocation.getCurrentPosition(
+    function (pos) {
+      var lat = pos.coords.latitude;
+      var lng = pos.coords.longitude;
+      fetch('https://nominatim.openstreetmap.org/reverse?lat=' + lat + '&lon=' + lng + '&format=json&accept-language=es')
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          var addr = '';
+          if (data.address) {
+            var a = data.address;
+            addr = [a.road || a.pedestrian, a.house_number, a.suburb || a.neighbourhood, a.city || a.town || a.village].filter(Boolean).join(', ');
+          }
+          document.getElementById('p-direccion').value = addr || data.display_name || (lat.toFixed(5) + ', ' + lng.toFixed(5));
+          btn.textContent = '✅ Detectado';
+          setTimeout(function () { btn.textContent = '📍 Detectar'; btn.disabled = false; }, 2500);
+        })
+        .catch(function () {
+          document.getElementById('p-direccion').value = lat.toFixed(6) + ', ' + lng.toFixed(6);
+          btn.textContent = '📍 Detectar'; btn.disabled = false;
+        });
+    },
+    function () { alert('No se pudo obtener la ubicación. Verifica los permisos del navegador.'); btn.textContent = '📍 Detectar'; btn.disabled = false; },
+    { timeout: 12000, enableHighAccuracy: true }
+  );
+}
+
+actualizarSubtotal();
+</script>
+</body>
+</html>
